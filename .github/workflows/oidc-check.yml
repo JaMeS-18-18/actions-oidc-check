@@ -1,0 +1,16 @@
+name: oidc-fork-test
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  oidc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check OIDC token availability
+        run: bash .github/scripts/oidc-check.sh
